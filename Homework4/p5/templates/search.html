@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Comments</title>
+  <style>
+    body { font: 16px Georgia, "Times New Roman", serif; margin: 1rem; color: #111; }
+    h1 { font-size: 1.7rem; margin: 1rem 0; }
+    .results { max-width: 760px; }
+    .result { display: grid; grid-template-columns: 210px 1fr; gap: 16px; margin: 1.5rem 0; }
+    .author { font-weight: bold; }
+    .date { color: #888; }
+    .hashtags { color: #3566aa; }
+    .search-form { margin-top: 3rem; }
+    .search-form h2 { font-size: 1.5rem; }
+    .search-form label { display: inline-block; width: 135px; margin: .2rem 0; }
+    .search-form input { width: 200px; }
+    .search-form button { margin-top: .25rem; }
+    footer { margin-top: 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Search Results{% if items_query %} for &quot;{{ items_query }}&quot;{% endif %}{% if author_query %} by {{ author_query }}{% endif %}:</h1>
+
+  <section class="results" aria-label="Search results">
+    {% for comment in comments %}
+      <article class="result">
+        <div>
+          <div class="author">{{ comment.author }}</div>
+          <div class="date">{{ comment.created_at }}</div>
+        </div>
+        <div>
+          <div>{{ comment.body }}</div>
+          {% if comment.hashtags %}<div class="hashtags">{{ comment.hashtags }}</div>{% endif %}
+        </div>
+      </article>
+    {% else %}
+      <p>No matching comments found.</p>
+    {% endfor %}
+  </section>
+
+  <section class="search-form">
+    <h2>Search Comments:</h2>
+    <form method="get" action="{{ url_for('search') }}">
+      <div>
+        <label for="items">Enter search text:</label>
+        <input id="items" name="items" type="text" value="{{ items_query }}">
+      </div>
+      <div>
+        <label for="author">Author:</label>
+        <input id="author" name="author" type="text" value="{{ author_query }}">
+      </div>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <p>Back to the <a href="{{ url_for('index') }}">main page</a>.</p>
+  <footer><em>Program author: Enrique Temes</em></footer>
+</body>
+</html>
